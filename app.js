@@ -84,7 +84,7 @@ function boom() {
 const canvas = $("sky"), g = canvas.getContext("2d");
 let sparks = [], frame = null, timers = [];
 function resize() {
-  const r = Math.min(window.devicePixelRatio || 1, 2);
+  const r = 1;
   canvas.width = innerWidth * r; canvas.height = innerHeight * r;
   g.setTransform(r, 0, 0, r, 0, 0);
 }
@@ -95,16 +95,17 @@ function draw() {
     p.x += p.vx; p.y += p.vy; p.vy += 0.035; p.vx *= 0.99; p.life--;
     g.globalAlpha = Math.max(0, p.life / 80);
     g.fillStyle = p.color;
-    g.beginPath(); g.arc(p.x, p.y, 2.3, 0, Math.PI * 2); g.fill();
+    g.fillRect(p.x - 2, p.y - 2, 4, 4);
   }
   g.globalAlpha = 1;
-  frame = requestAnimationFrame(draw);
+  frame = sparks.length ? requestAnimationFrame(draw) : null;
 }
 function burst(x = innerWidth * (0.15 + Math.random() * 0.7), y = innerHeight * (0.12 + Math.random() * 0.4), color = pick(COLORS)) {
-  for (let i = 0; i < 90; i++) {
-    const a = Math.PI * 2 * i / 90, s = 1 + Math.random() * 4.5;
+  for (let i = 0; i < 50; i++) {
+    const a = Math.PI * 2 * i / 50, s = 1 + Math.random() * 4.5;
     sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 55 + Math.random() * 30, color: Math.random() > .2 ? color : "#fff4d2" });
   }
+  if (!frame) draw();
   boom();
 }
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -112,14 +113,15 @@ const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
 // ---------- Glowing stars ----------
 document.querySelectorAll(".stars").forEach(layer => {
-  for (let i = 0; i < 110; i++) {
+  for (let i = 0; i < 60; i++) {
     const star = document.createElement("i");
-    const size = 1 + Math.random() * 2.5;
+    const size = 3 + Math.random() * 4;
     star.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-delay:-${Math.random() * 5}s;animation-duration:${2 + Math.random() * 3}s`;
-    if (i % 14 === 0) { star.className = "big"; star.textContent = "✦"; star.style.width = star.style.height = "auto"; }
+    if (i % 4 === 0) star.className = "tw";
+    if (i % 12 === 0) { star.className = "big tw"; star.textContent = "✦"; star.style.width = star.style.height = "auto"; }
     layer.appendChild(star);
   }
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 2; i++) {
     const shooting = document.createElement("b");
     shooting.style.cssText = `top:${8 + i * 22}%;left:${20 + i * 30}%;animation-delay:${i * 3.5 + 1}s`;
     layer.appendChild(shooting);
@@ -174,14 +176,16 @@ function openShow() {
   index = 0; state = "ready"; sparks = [];
   $("show").hidden = false;
   document.body.style.overflow = "hidden";
-  resize(); cancelAnimationFrame(frame); draw(); render();
+  document.body.classList.add("in-show");
+  resize(); render();
   $("action").focus();
 }
 function closeShow() {
   if ($("show").hidden) return;
   $("show").hidden = true;
   document.body.style.overflow = "";
-  clearTimers(); cancelAnimationFrame(frame);
+  document.body.classList.remove("in-show");
+  clearTimers(); cancelAnimationFrame(frame); frame = null; sparks = [];
   $("start-show").focus();
 }
 $("start-show").onclick = openShow;
