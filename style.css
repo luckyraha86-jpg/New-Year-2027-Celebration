@@ -1,0 +1,137 @@
+:root{--bg:#0b0a1a;--ink:#fbf3e0;--muted:#b9b4cc;--gold:#e6c068;--gold-lt:#fbe8b0;--panel:#17142e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;background:radial-gradient(ellipse at 50% -10%,#3a2355 0,transparent 55%),radial-gradient(ellipse at 100% 60%,#4a1830 0,transparent 45%),var(--bg);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fbe8b0 .8px,transparent 1px);background-size:46px 46px}
+main,footer{position:relative}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
+
+.envelope-screen{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px;background:radial-gradient(circle at 50% 45%,#2d1b45,#0b0a1a 70%);transition:opacity .7s,visibility .7s}
+.envelope-screen.gone{opacity:0;visibility:hidden}
+.env-kicker{letter-spacing:4px;font-size:12px;color:var(--gold);margin:0;text-align:center}
+.env-hint{color:var(--muted);font-size:14px;margin:0}
+.envelope{position:relative;width:min(420px,90vw);aspect-ratio:3/2;border:2px solid var(--gold);border-radius:12px;background:linear-gradient(150deg,#7d1d3a,#4b0f27);box-shadow:0 30px 80px #000a,inset 0 0 40px #0006;overflow:hidden;color:var(--ink);animation:float 3s ease-in-out infinite alternate}
+.env-flap{position:absolute;inset:0 0 auto 0;height:58%;background:linear-gradient(#9a2848,#6d1834);clip-path:polygon(0 0,100% 0,50% 100%);border-top:2px solid var(--gold-lt)}
+.seal{position:absolute;left:50%;top:58%;translate:-50% -50%;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:800 24px "Playfair Display",Georgia,serif;color:#4b2a05;background:radial-gradient(circle at 35% 30%,#fff1bd,#d5a441 60%,#93671c);box-shadow:0 6px 18px #0008,0 0 0 5px #e6c06844}
+.env-to{position:absolute;bottom:9%;left:0;right:0;font:italic 600 16px "Playfair Display",Georgia,serif}
+@keyframes float{to{transform:translateY(-10px)}}
+
+.card{padding:40px 16px 20px;display:flex;justify-content:center}
+.frame{position:relative;width:min(720px,100%);text-align:center;padding:52px 36px 46px;border-radius:6px;background:linear-gradient(160deg,#1e1a3c,#121028);border:2px solid var(--gold);outline:1px solid #e6c06866;outline-offset:8px;box-shadow:0 40px 100px #0009,inset 0 0 70px #e6c06814}
+.frame::before,.frame::after{content:"❦";position:absolute;color:var(--gold);font-size:30px}
+.frame::before{top:12px;left:18px}.frame::after{bottom:12px;right:18px;rotate:180deg}
+.kicker{font-size:11px;letter-spacing:4px;color:var(--gold);margin:0}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.1;margin:18px 0 10px;font-weight:600}
+h1 span{display:block;font-size:clamp(96px,24vw,190px);font-weight:800;line-height:1;background:linear-gradient(100deg,#b9862c,#fff1bd 30%,#d5a441 50%,#fff6d2 70%,#b9862c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.dear{font:italic 600 22px "Playfair Display",Georgia,serif;margin:22px 0 8px;color:var(--gold-lt)}
+.message{max-width:540px;margin:0 auto;line-height:1.85;color:#e6e1f0;font-size:16px}
+.message em{color:var(--gold-lt);font-style:normal;font-weight:700}
+.gift{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:var(--muted);margin:30px 0 0}
+.signature{font-family:"Great Vibes",cursive;font-size:clamp(46px,11vw,66px);color:var(--gold-lt);margin:2px 0 26px;text-shadow:0 0 26px #e6c06877;line-height:1.25}
+.signature.small{font-size:24px;vertical-align:middle}
+
+.gold-btn,.line-btn{border-radius:40px;min-height:44px;padding:12px 22px;font-weight:700;font-size:14px;transition:transform .2s}
+.gold-btn{border:0;color:#2b1c05;background:linear-gradient(110deg,#fff0b8,#d5a441);box-shadow:0 8px 30px #d5a44155}
+.line-btn{border:1px solid #e6c06888;background:#ffffff0a;color:var(--gold-lt)}
+.gold-btn:hover,.line-btn:hover{transform:translateY(-2px)}
+.line-btn:disabled{opacity:.35;cursor:default;transform:none}
+
+.section{max-width:980px;margin:0 auto;padding:46px 18px 0;text-align:center}
+.section h2{font-size:clamp(26px,5vw,36px);margin:0 0 24px}
+.sub{margin:-16px 0 22px;color:var(--muted);font-size:13px}
+.grid{display:grid;gap:14px}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}
+.panel{background:var(--panel);border:1px solid #e6c06833;border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.panel h3{margin:0;font-size:19px}.panel p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.panel .line-btn{margin-top:auto}
+.icon{font-size:34px}
+input{width:100%;padding:12px;border-radius:9px;border:1px solid #ffffff2a;background:#0d0b20;color:var(--ink);font:14px "DM Sans",sans-serif}
+.panel .saved{font-size:12px;color:var(--gold-lt);min-height:1em}
+.flip{position:relative;min-height:190px;border:0;background:none;padding:0;color:var(--ink);transform-style:preserve-3d;transition:transform .7s}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;border:1px solid #e6c06877;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(145deg,#2a2450,#17142e)}
+.face i{font-style:normal;font-size:38px}.face strong{font:600 18px "Playfair Display",Georgia,serif}
+.back{transform:rotateY(180deg);background:linear-gradient(145deg,#6d1834,#3a0d22);font-size:14px;line-height:1.65}
+footer{text-align:center;padding:50px 16px 34px;color:var(--muted);font-size:13px}
+footer .signature{margin-left:6px}
+
+.show{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 100%,#2a1c4a,#05040f 65%);overflow-y:auto}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.pill,.close{position:fixed;z-index:3;top:14px;background:#0b0a1acc;border:1px solid #e6c06855;color:var(--gold-lt)}
+.pill{left:14px;border-radius:30px;padding:9px 14px;font-size:12px}
+.close{right:14px;width:40px;height:40px;border-radius:50%;font-size:24px}
+.stage{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px;padding:70px 16px 28px;text-align:center}
+.joke{width:min(600px,100%);padding:26px 24px;border-radius:18px;border:2px solid var(--gold);background:#14112bee;box-shadow:0 25px 70px #000b,0 0 50px #e6c06822;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.joke-month{margin:0;font:800 clamp(30px,7vw,44px) "Playfair Display",Georgia,serif;color:var(--gold-lt)}
+.joke-event{margin:6px 0 16px;font-size:13px;color:var(--muted);line-height:1.6}
+.joke-text{margin:0;font-size:clamp(17px,4vw,21px);line-height:1.65;font-weight:500}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.85)}}
+.finale{margin:auto 0;animation:pop .8s both}
+.finale h2{font-size:clamp(38px,9vw,70px);margin:12px 0;color:var(--gold-lt)}
+.finale p{line-height:1.7}.finale .signature{margin:0}
+.controls{margin-top:auto;width:100%}
+.controls h3{margin:0 0 12px;font-size:clamp(20px,5vw,28px)}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.dots span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:10px;border:1px solid #ffffff2a;color:var(--muted)}
+.dots .done{background:#6d1834;color:var(--ink)}.dots .now{background:var(--gold);color:#2b1c05;font-weight:700}
+.buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Glowing stars */
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.stars i{position:absolute;border-radius:50%;background:#fff;font-style:normal;box-shadow:0 0 6px 2px #bcd4ffaa;animation:twinkle ease-in-out infinite alternate}
+.stars i.big{background:none;box-shadow:none;color:#fff0b8;font-size:15px;text-shadow:0 0 10px #ffd76c,0 0 20px #ffd76c}
+@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.3)}}
+.stars b{position:absolute;width:110px;height:2px;opacity:0;rotate:28deg;background:linear-gradient(90deg,transparent,#fff);filter:drop-shadow(0 0 5px #fff);animation:shoot 10s linear infinite}
+@keyframes shoot{0%{opacity:0;translate:0 0}2%{opacity:1}10%,100%{opacity:0;translate:260px 140px}}
+
+/* Flip hone wala greeting card */
+.card{perspective:1600px}
+.book{display:grid;width:min(720px,100%);transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.45,.05,.25,1)}
+.book.turning{animation:lift 1.6s ease-in-out}
+@keyframes lift{50%{scale:.82}}
+.book.flipped{transform:rotateY(180deg)}
+.book>.frame{grid-area:1/1;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:glow 3s ease-in-out infinite alternate}
+.inside{transform:rotateY(180deg)}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#7d1d3a,#2b0b22 75%)}
+.cover-gift{font-size:76px;margin-top:22px;animation:float 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 20px #ffd76c99)}
+.cover-note{color:#f1dfe6;margin:0 0 24px}
+@keyframes glow{from{box-shadow:0 40px 100px #0009,0 0 14px #e6c06833,inset 0 0 70px #e6c06814}to{box-shadow:0 40px 100px #0009,0 0 48px #e6c06899,inset 0 0 90px #e6c06826}}
+.text-btn{display:block;margin:18px auto 0;background:none;border:0;color:var(--muted);font-size:13px;min-height:36px}
+
+/* Jokes ki entry */
+.joke{animation:joke-in .9s cubic-bezier(.2,1.2,.35,1) both,joke-glow 2.4s ease-in-out .9s infinite alternate}
+@keyframes joke-in{from{opacity:0;transform:perspective(900px) rotateY(-180deg) scale(.4)}to{opacity:1;transform:perspective(900px) rotateY(0) scale(1)}}
+@keyframes joke-glow{from{box-shadow:0 25px 70px #000b,0 0 20px #e6c06833}to{box-shadow:0 25px 70px #000b,0 0 55px #e6c06899}}
+.joke-month{animation:drop .6s .4s both}
+.joke-event{padding-bottom:14px;border-bottom:1px dashed #e6c06866;animation:drop .6s .65s both}
+.joke-text span{display:inline-block;animation:word .45s both}
+@keyframes drop{from{opacity:0;translate:0 -14px}}
+@keyframes word{from{opacity:0;transform:translateY(12px) scale(.6)}}
+
+/* Finale gifts aur cards */
+.show .finale{width:min(900px,100%)}
+.finale-head{margin:38px 0 18px;font-size:clamp(19px,4.5vw,26px);color:var(--gold-lt)}
+.giftbox{position:relative;min-height:210px;padding:0;border:1px solid #e6c06855;border-radius:16px;background:#14112bdd;color:var(--ink);overflow:hidden}
+.box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:wiggle 1.8s ease-in-out infinite;transition:opacity .4s .3s}
+.lid{position:relative;z-index:1;width:108px;height:28px;border-radius:6px;background:linear-gradient(#ff6b8a,#b52450);font-size:30px;line-height:0;transition:transform .6s}
+.body{width:92px;height:72px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,transparent 40%,#ffd76c 40% 60%,transparent 60%),#8f1d43}
+@keyframes wiggle{0%,70%,100%{rotate:0deg}76%{rotate:-6deg}82%{rotate:6deg}88%{rotate:-4deg}}
+.prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;opacity:0;visibility:hidden;background:linear-gradient(145deg,#6d1834,#2a2450)}
+.prize i{font-style:normal;font-size:40px}.prize strong{font:600 16px "Playfair Display",Georgia,serif;color:var(--gold-lt)}.prize small{font-size:13px;line-height:1.6}
+.giftbox.open .box{opacity:0;animation:none}
+.giftbox.open .lid{transform:translate(40px,-80px) rotate(40deg)}
+.giftbox.open .prize{visibility:visible;animation:prize .7s .45s both;opacity:1}
+@keyframes prize{from{opacity:0;transform:scale(.3) rotate(-8deg)}}
+.face small{font-size:11px;letter-spacing:1px;color:var(--gold)}
+.flip:hover .face{border-color:var(--gold-lt)}
+
+@media(max-width:760px){.three{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,1fr)}.frame{padding:46px 20px 38px}.card{padding:28px 16px 12px}}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+/* Card flip button dabane par hi chalta hai, isliye ise chalu rakha hai */
+.book{transition:transform 1.6s cubic-bezier(.45,.05,.25,1)!important}
+.book.turning{animation:lift 1.6s ease-in-out!important}
+.flip{transition:transform .7s!important}
+}

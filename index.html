@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 — A Gift from Lucky Raj</title>
+<meta name="claude:search" content="A New Year 2027 greeting card with a wax-seal envelope, twelve month-by-month fireworks with 2026 jokes, flip wish cards and small activities. A gift from Lucky Raj, in Hinglish.">
+<meta name="theme-color" content="#0b0a1a">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="envelope-screen" id="envelope">
+  <p class="env-kicker">EK KHAAS TOHFA AAYA HAI</p>
+  <button class="envelope" id="open-envelope" aria-label="Card kholo">
+    <span class="env-flap"></span>
+    <span class="env-to">Pyaare <b data-friend>Mere Dost</b> ke liye</span>
+    <span class="seal">LR</span>
+  </button>
+  <p class="env-hint">Seal par tap karke kholo ✨</p>
+</div>
+
+<div class="stars" aria-hidden="true"></div>
+
+<main>
+  <section class="card">
+    <div class="book" id="book">
+    <div class="frame cover" id="cover">
+      <p class="kicker">✦ TUMHARE LIYE ✦</p>
+      <div class="cover-gift">🎁</div>
+      <h1>Happy New Year<span>2027</span></h1>
+      <p class="cover-note">Andar ek dil se likha message hai</p>
+      <button class="gold-btn" id="flip-open">Card palto ↻</button>
+    </div>
+    <div class="frame inside" id="inside" inert>
+      <p class="kicker">✦ NAYA SAAL · NAYI KAHANI ✦</p>
+      <h1>Happy New Year<span>2027</span></h1>
+      <p class="dear">Pyaare <b data-friend>Mere Dost</b>,</p>
+      <p class="message">2027 tumhari zindagi mein <em>dher saari happiness</em> lekar aaye. Har subah nayi umeed ho, har mehnat ka meetha phal mile, ghar mein sab swasth rahein aur chehre se muskaan kabhi na jaaye. Jo sapne 2026 mein adhoore reh gaye, woh is saal poore hon. Aur haan, hamari dosti aise hi bani rahe. 💛</p>
+      <p class="gift">A gift from</p>
+      <p class="signature">Lucky Raj</p>
+      <button class="gold-btn" id="start-show">🎆 2026 ki yaadon wale fireworks dekho</button>
+      <button class="text-btn" id="flip-back">↺ Cover dekho</button>
+    </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2027 ke liye chhoti si masti</h2>
+    <div class="grid three">
+      <article class="panel">
+        <span class="icon">🎁</span><h3>Lucky Box</h3>
+        <p id="lucky-text" aria-live="polite">Box kholo aur dekho 2027 tumhare liye kya laaya hai.</p>
+        <button class="line-btn" id="lucky-btn">Box kholo</button>
+      </article>
+      <article class="panel">
+        <span class="icon">🎲</span><h3>Chhota Mission</h3>
+        <p id="challenge-text" aria-live="polite">Ek pyaara sa New Year challenge lo.</p>
+        <button class="line-btn" id="challenge-btn">Challenge do</button>
+      </article>
+      <article class="panel">
+        <span class="icon">📝</span><h3>Mera 2027 Goal</h3>
+        <input id="goal" type="text" maxlength="120" placeholder="Is saal main..." aria-label="2027 ka goal">
+        <button class="line-btn" id="save-goal">Goal save karo</button>
+        <p class="saved" id="saved" aria-live="polite"></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Tumhare liye duaayein</h2>
+    <p class="sub">Card par tap karke palto</p>
+    <div class="grid four">
+      <button class="flip" aria-pressed="false"><span class="face front"><i>🚀</i><strong>Sapne</strong></span><span class="face back">Bade sapne dekhne ki himmat mile aur unhe poora karne ka josh bhi.</span></button>
+      <button class="flip" aria-pressed="false"><span class="face front"><i>💛</i><strong>Khushi</strong></span><span class="face back">Chhoti chhoti baaton mein khushi mile aur apne hamesha saath rahein.</span></button>
+      <button class="flip" aria-pressed="false"><span class="face front"><i>🌟</i><strong>Kamyaabi</strong></span><span class="face back">Mehnat naye darwaze khole aur har jeet par tumhe khud pe garv ho.</span></button>
+      <button class="flip" aria-pressed="false"><span class="face front"><i>🌿</i><strong>Sehat</strong></span><span class="face back">Tan tandurust, mann shaant, aur neend bhi poori. Reels thodi kam!</span></button>
+    </div>
+  </section>
+</main>
+
+<footer>Dil se banaya gaya · <span class="signature small">A gift from Lucky Raj</span></footer>
+
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="12 mahino ke fireworks" hidden>
+  <div class="stars" aria-hidden="true"></div>
+  <canvas id="sky"></canvas>
+  <button class="pill" id="sound" aria-pressed="true">🔊 Sound on</button>
+  <button class="close" id="close-show" aria-label="Band karo">×</button>
+  <div class="stage">
+    <div class="joke" id="joke" aria-live="polite" hidden>
+      <p class="joke-month" id="joke-month"></p>
+      <p class="joke-event" id="joke-event"></p>
+      <p class="joke-text" id="joke-text"></p>
+    </div>
+    <div class="finale" id="finale" hidden>
+      <p class="kicker">12 MAHINE · 12 HANSI</p>
+      <h2>Happy New Year 2027!</h2>
+      <p>2026 ne hansaya, 2027 usse bhi zyada khushiyan de, <b data-friend>Mere Dost</b>!</p>
+      <p class="gift">A gift from</p>
+      <p class="signature">Lucky Raj</p>
+      <h3 class="finale-head">🎁 Tumhare 4 gifts, ek ek karke kholo</h3>
+      <div class="grid four" id="gifts"></div>
+      <h3 class="finale-head">💌 Aur yeh wishes, card palat kar padho</h3>
+      <div class="grid four" id="wish-cards"></div>
+    </div>
+    <div class="controls">
+      <h3 id="show-title"></h3>
+      <div class="dots" id="dots"></div>
+      <div class="buttons">
+        <button class="line-btn" id="prev">← Pichhla</button>
+        <button class="gold-btn" id="action"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
